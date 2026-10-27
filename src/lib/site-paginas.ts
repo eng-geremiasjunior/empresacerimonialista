@@ -188,6 +188,50 @@ const EXECUTE: PassoDaApresentacao = {
   texto: "A proposta é assinada pelo celular e o evento nasce com os dados da cliente e o que ela respondeu no pedido.",
 };
 
+/* o RSVP (26/10/2026, a prioridade dele): a aba RSVP da conta de
+   demonstração no celular, fotografada por ferramentas/sim/site-rsvp-fotos.mjs
+   (telefones escondidos). Sem a IA enquanto ela não estiver liberada a todos. */
+const RSVP_CONVIDADO: PassoDaApresentacao = {
+  id: "rsvp-convidado",
+  rotulo: "O convite",
+  titulo: "Cada convidado responde pelo link dele.",
+  texto: "Sem aplicativo e sem cadastro: ele abre no celular e diz se vai, com quantos acompanhantes e o que não pode comer.",
+  tela: "/site/tela-rsvp-convidado.webp",
+  recorte: r("rsvp-convidado", 720, 1008),
+};
+const RSVP_RODADA: PassoDaApresentacao = {
+  id: "rsvp-rodada",
+  rotulo: "A rodada",
+  titulo: "Quem não respondeu, um por vez, no seu WhatsApp.",
+  texto: "A mensagem com o nome e o link de cada convidado já vem escrita. Você manda, marca a resposta e passa para o próximo.",
+  tela: "/site/tela-rsvp-rodada.webp",
+  recorte: r("rsvp-rodada", 720, 436),
+};
+const RSVP_LISTA: PassoDaApresentacao = {
+  id: "rsvp-lista",
+  rotulo: "A lista",
+  titulo: "Quem vai, quem não vai e quem ainda falta.",
+  texto: "Por grupo e por lado, com acompanhantes e crianças. A família vê a mesma lista no portal dela.",
+  tela: "/site/tela-rsvp-lista.webp",
+  recorte: r("rsvp-lista", 720, 960),
+};
+const RSVP_FECHAR: PassoDaApresentacao = {
+  id: "rsvp-fechar",
+  rotulo: "O buffet",
+  titulo: "A lista fecha com os números certos.",
+  texto: "Adultos, crianças, restrições e acessibilidade, com a planilha e a folha para imprimir. O próximo fechamento mostra o que mudou.",
+  tela: "/site/tela-rsvp-fechar.webp",
+  recorte: r("rsvp-fechar", 720, 768),
+};
+const RSVP_RELATORIO: PassoDaApresentacao = {
+  id: "rsvp-relatorio",
+  rotulo: "O casal",
+  titulo: "O casal acompanha o serviço que contratou.",
+  texto: "Quantos já responderam e onde estão os que faltam, numa mensagem pronta para o seu WhatsApp.",
+  tela: "/site/tela-rsvp-relatorio.webp",
+  recorte: r("rsvp-relatorio", 720, 786),
+};
+
 export const PASSOS_DA_HOME: PassoDaApresentacao[] = [EVENTO, PLANEJAMENTO, FORNECEDORES, PORTAL, DIA, FINANCEIRO];
 
 /* ------------------------------------------------------------------ */
@@ -315,6 +359,32 @@ export const PAGINAS_POR_FUNCIONALIDADE: PaginaDoSite[] = [
         "O que acontece quando a proposta é aceita?",
         "A proposta é assinada pelo celular e o evento é criado com os dados da cliente e o que ela respondeu no pedido.",
       ],
+    ],
+  },
+  {
+    slug: "rsvp",
+    meta: {
+      titulo: "RSVP para cerimonialistas: confirmação de presença convidado por convidado — eorganizei",
+      descricao: "Cada convidado responde pelo link dele, você cobra quem falta numa rodada pelo seu WhatsApp e a lista fecha com os números para o buffet.",
+    },
+    sobre: "RSVP",
+    titulo: "A confirmação de presença, {convidado por convidado.}",
+    sub: "Cada convidado responde pelo link dele, você cobra quem falta numa rodada pelo seu WhatsApp e a lista fecha com os números para o buffet.",
+    apresentacao: {
+      sobre: "O RSVP por dentro",
+      titulo: "Do convite à lista fechada.",
+      passos: [RSVP_CONVIDADO, RSVP_RODADA, RSVP_LISTA, RSVP_FECHAR, RSVP_RELATORIO],
+    },
+    perguntas: [
+      ["O convidado precisa baixar aplicativo ou criar conta?", "Não. Ele abre o link no celular e responde ali."],
+      ["O sistema manda mensagem por mim?", "Não. A rodada abre o seu WhatsApp com a mensagem pronta; quem envia é você."],
+      ["Dá para trazer a lista que a noiva já tem?", "Dá: Excel, Word, PDF ou a lista colada do WhatsApp. Você confere antes de salvar."],
+      ["E no dia do evento?", "Cada confirmado recebe a entrada com QR Code, e a portaria confere pelo celular, mesmo sem internet."],
+      [
+        "Posso cobrar pelo serviço de RSVP?",
+        "Pode. O Catálogo tem o item pronto “Gestão de RSVP” para você pôr na proposta, com o seu preço.",
+      ],
+      ["Em quais planos?", "Em todos os planos pagos."],
     ],
   },
   {

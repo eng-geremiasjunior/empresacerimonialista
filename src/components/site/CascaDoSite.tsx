@@ -109,6 +109,7 @@ export function CascaDoSite({ children, hrefConta = "/criar-conta" }: { children
         </div>
         <div>
           <b>Funcionalidades</b>
+          <a href="/funcionalidades/rsvp">RSVP</a>
           <a href="/funcionalidades/roteiro-do-dia">Roteiro do dia</a>
           <a href="/funcionalidades/portal-da-familia">Portal da família</a>
           <a href="/funcionalidades/planejamento">Planejamento</a>

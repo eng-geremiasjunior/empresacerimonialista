@@ -107,7 +107,7 @@ export function RodadaDeConfirmacao({
               </div>
 
               {!aberto ? (
-                <div className="rp-par" style={{ alignItems: "center" }}>
+                <div className="rp-par" style={{ alignItems: "center", flexWrap: "wrap" }}>
                   <button type="button" className="rp-btn p" onClick={abrir}>
                     Abrir no WhatsApp
                   </button>
@@ -118,7 +118,7 @@ export function RodadaDeConfirmacao({
               ) : (
                 <div>
                   <p style={{ margin: "0 0 8px", fontSize: 13, color: "var(--cinza)" }}>Mandou? Se já respondeu, marque:</p>
-                  <div className="rp-par" style={{ alignItems: "center" }}>
+                  <div className="rp-par" style={{ alignItems: "center", flexWrap: "wrap" }}>
                     <button type="button" className="rp-btn" onClick={() => responder("confirmado")}>
                       Vai
                     </button>
