@@ -1,4 +1,3 @@
-import { Newsreader } from "next/font/google";
 import { createClient } from "@/lib/supabase/server";
 import { dadosDoBanner, type PlanoNoBanner } from "@/lib/planos-banner";
 import type { PlanosDoSite } from "@/components/planos/SiteModelo2";
@@ -10,13 +9,7 @@ import type { PlanosDoSite } from "@/components/planos/SiteModelo2";
 
 // A fonte dos títulos do site (Newsreader, com o eixo de tamanho óptico):
 // só as páginas de venda usam, por isso não mora no layout.
-export const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
+export { newsreader } from "./fonte-newsreader";
 
 export async function planosDoSite(): Promise<{ planos: PlanosDoSite; hrefConta: string; hrefPlano: string }> {
   const supabase = createClient();

@@ -7,7 +7,7 @@
 import { emReais, type Numeros, type Periodo } from "@/lib/comercial/relatorio";
 import { CORES } from "@/lib/orcamentos-ui";
 
-const SERIF = "var(--font-serif-orcamentos), Georgia, serif";
+const SERIF = "var(--font-newsreader), Georgia, serif";
 
 const plural = (n: number, um: string, varios: string) => (n === 1 ? um : varios);
 

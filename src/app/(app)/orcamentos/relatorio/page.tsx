@@ -30,7 +30,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Relatório comercial — eorganizei" };
 
 const VEEM = ["proprietaria", "coordenadora"];
-const SERIF = "var(--font-serif-orcamentos), Georgia, serif";
+const SERIF = "var(--font-newsreader), Georgia, serif";
 
 export default async function RelatorioPage({
   searchParams,

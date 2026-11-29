@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Jost } from "next/font/google";
+import { garamond, jost } from "@/lib/fontes-convite";
 import "../(portal)/portal.css";
 import "../(portal)/portal/[eventoId]/guia-estilo/guia.css";
 
@@ -12,20 +12,8 @@ import "../(portal)/portal/[eventoId]/guia-estilo/guia.css";
 // na compilação do módulo, e declarar a mesma em arquivos irmãos quebra o
 // build de produção (lição do /confirmar).
 
-const garamond = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--fonte-portal-titulo",
-  display: "swap",
-});
-
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--fonte-portal-corpo",
-  display: "swap",
-});
+// Desde 29/11/2026 as fontes são locais (lib/fontes-*), declaradas uma
+// vez só: o next/font/google derrubou builds seguidos na Vercel.
 
 export const metadata: Metadata = {
   title: "Guia de estilo",

@@ -293,7 +293,7 @@ function Cartao({ o, pacote, hoje }: { o: Orcamento; pacote?: string; hoje: stri
             <div className="min-w-0">
               <p
                 className="truncate text-[15px] font-medium"
-                style={{ fontFamily: "var(--font-serif-orcamentos), Georgia, serif" }}
+                style={{ fontFamily: "var(--font-newsreader), Georgia, serif" }}
               >
                 {o.contato_nome}
               </p>
@@ -323,7 +323,7 @@ function Cartao({ o, pacote, hoje }: { o: Orcamento; pacote?: string; hoje: stri
           <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <span
               className="text-[15px] font-medium"
-              style={{ fontFamily: "var(--font-serif-orcamentos), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-newsreader), Georgia, serif" }}
             >
               {valorFormatado(o.valor_total)}
             </span>

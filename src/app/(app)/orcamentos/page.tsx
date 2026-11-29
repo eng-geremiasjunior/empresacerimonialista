@@ -180,7 +180,7 @@ export default async function OrcamentosPage({
           <h1
             className="text-[28px] font-medium leading-tight sm:text-[34px]"
             style={{
-              fontFamily: "var(--font-serif-orcamentos), Georgia, serif",
+              fontFamily: "var(--font-newsreader), Georgia, serif",
               letterSpacing: "-0.3px",
             }}
           >
@@ -243,7 +243,7 @@ export default async function OrcamentosPage({
               </p>
               <p
                 className="mt-1.5 text-[26px] font-medium leading-none sm:text-[30px]"
-                style={{ fontFamily: "var(--font-serif-orcamentos), Georgia, serif" }}
+                style={{ fontFamily: "var(--font-newsreader), Georgia, serif" }}
               >
                 {m.valor}
                 {m.sufixo && (

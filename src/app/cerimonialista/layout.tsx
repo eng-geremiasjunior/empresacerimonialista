@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { Archivo, Bodoni_Moda, EB_Garamond, Gilda_Display, Jost, Manrope } from "next/font/google";
+import type { CSSProperties } from "react";
+import { garamond, jost } from "@/lib/fontes-convite";
+import { bodoni } from "@/lib/fontes-site";
+import { archivo, gilda, manrope } from "@/lib/fontes-extras";
 import "./vitrine.css";
 import "./capitulos.css";
 import "./curadoria.css";
@@ -24,61 +27,17 @@ import "./curadoria.css";
 // modelos, e a vitrine clássica não deve baixar fonte que não usa (sem o
 // aviso antecipado, o navegador só busca a fonte quando a folha a pede).
 
-const titulo = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--fonte-vitrine-titulo",
-  display: "swap",
-});
-
-const corpo = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--fonte-vitrine-corpo",
-  display: "swap",
-});
-
-// variável com o eixo óptico: o desenho pede opsz de 6 a 96, e o navegador
-// escolhe o desenho da letra pelo tamanho (títulos finos, numerais firmes)
-const capTitulo = Bodoni_Moda({
-  subsets: ["latin"],
-  weight: "variable",
-  axes: ["opsz"],
-  style: ["normal", "italic"],
-  variable: "--fonte-cap-titulo",
-  display: "swap",
-  preload: false,
-  // o next/font não tem as medidas de reserva desta família e avisa;
-  // declarar a reserva resolve (mesmo caso da Newsreader, em Propostas)
-  fallback: ["Georgia", "Times New Roman", "serif"],
-  adjustFontFallback: false,
-});
-
-const capCorpo = Archivo({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--fonte-cap-corpo",
-  display: "swap",
-  preload: false,
-});
-
-const cuTitulo = Gilda_Display({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--fonte-cu-titulo",
-  display: "swap",
-  preload: false,
-  fallback: ["Georgia", "Times New Roman", "serif"],
-});
-
-const cuCorpo = Manrope({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--fonte-cu-corpo",
-  display: "swap",
-  preload: false,
-});
+// Desde 29/11/2026 as fontes são locais (lib/fontes-*), declaradas uma
+// vez só: o next/font/google derrubou builds seguidos na Vercel.
+// As variáveis de sempre viram apelidos das famílias locais.
+const VARIAVEIS = {
+  "--fonte-vitrine-titulo": garamond.style.fontFamily,
+  "--fonte-vitrine-corpo": jost.style.fontFamily,
+  "--fonte-cap-titulo": bodoni.style.fontFamily,
+  "--fonte-cap-corpo": archivo.style.fontFamily,
+  "--fonte-cu-titulo": gilda.style.fontFamily,
+  "--fonte-cu-corpo": manrope.style.fontFamily,
+} as CSSProperties;
 
 export const metadata: Metadata = {
   // o título e a indexação de verdade vêm da página, com os dados dela;
@@ -89,9 +48,7 @@ export const metadata: Metadata = {
 
 export default function PaginaCerimonialistaLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      className={`${titulo.variable} ${corpo.variable} ${capTitulo.variable} ${capCorpo.variable} ${cuTitulo.variable} ${cuCorpo.variable}`}
-    >
+    <div style={VARIAVEIS}>
       {children}
     </div>
   );
