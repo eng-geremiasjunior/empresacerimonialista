@@ -103,11 +103,20 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
   // Só o Brasil (dono, 14/10/2026: "não atendo outros países"; VPN costuma
   // sair por fora). Sem país (servidor local) não barra. Os robôs de busca
   // e de prévia de link leem as páginas públicas; nada além de GET.
+  //
+  // O aplicativo passa (dono, 29/11/2026): a revisão do Google Play testa
+  // de fora do país, e o bloqueio derrubaria a aprovação. Pelo app só se
+  // ENTRA numa conta que já existe: os cadastros com plano viram
+  // /app/conta (lib/no-aplicativo) e o cadastro da família continua
+  // barrado aqui para quem está fora.
   const pais = paisDoPedido(request.headers);
   const caminho = request.nextUrl.pathname;
+  const peloAplicativo =
+    ehDoAplicativo(request.headers.get("user-agent")) && !caminho.startsWith("/portal/criar-conta");
   if (
     pais &&
     pais !== "BR" &&
+    !peloAplicativo &&
     !SEM_FRONTEIRA.some((p) => caminho.startsWith(p)) &&
     !(request.method === "GET" && !caminho.startsWith("/api/") && ehRoboDeBuscaOuPrevia(request.headers.get("user-agent")))
   ) {
