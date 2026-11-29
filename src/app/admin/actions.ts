@@ -48,6 +48,7 @@ import {
 } from "@/lib/supabase/admin-logins";
 import { ehCodigoDoPlano } from "@/lib/planos";
 import { PALETAS } from "@/lib/paletas-do-sistema";
+import { marcarExclusaoAtendidaDb } from "@/lib/supabase/exclusao-da-conta";
 
 export type ResultadoAdmin = { ok?: boolean; error?: string };
 
@@ -649,5 +650,16 @@ export async function salvarPaletaDoSistema(
   } catch (e) {
     console.error("[vela:admin] salvarPaletaDoSistema:", e);
     return { error: e instanceof Error ? e.message : "Não foi possível salvar." };
+  }
+}
+
+/** O pedido de exclusão da conta (222): o dono marca quando terminou. */
+export async function marcarExclusaoAtendida(id: string): Promise<ResultadoAdmin> {
+  try {
+    await marcarExclusaoAtendidaDb(id);
+    revalidatePath("/admin/logins");
+    return { ok: true };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Não foi possível agora." };
   }
 }

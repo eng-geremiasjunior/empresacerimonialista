@@ -40,6 +40,7 @@ const DO_PORTAL = [
   "/guia/",
   "/privacidade",
   "/termos",
+  "/excluir-conta",
   "/manifest.webmanifest",
   "/portal-sw.js",
   "/portal-offline.html",

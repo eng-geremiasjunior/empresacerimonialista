@@ -28,7 +28,7 @@ function ehEnderecoDoCasamento(): boolean {
 export default async function PortalEntrarPage({
   searchParams,
 }: {
-  searchParams?: { erro?: string };
+  searchParams?: { erro?: string; porta?: string };
 }) {
   // O navegador guarda UMA sessão por domínio: entrar aqui derruba quem
   // já estava logado. Sem aviso, a cerimonialista que abre o portal para
@@ -41,7 +41,9 @@ export default async function PortalEntrarPage({
   const ehEquipe = Boolean(user) && user?.app_metadata?.portal !== true;
   const sessaoAtual = ehEquipe ? (user?.email ?? null) : null;
 
-  if (ehEnderecoDoCasamento()) {
+  // a porta "Vou me casar" do aplicativo (/app, 29/11/2026): o app fica no
+  // endereço principal, então a porta dos noivos chega pelo parâmetro
+  if (ehEnderecoDoCasamento() || searchParams?.porta === "casamento") {
     return (
       <div className={`${marcellus.variable} ${nunitoSans.variable} ${simbolos.variable}`}>
         <LoginNoivos erroInicial={searchParams?.erro} sessaoAtual={sessaoAtual} />

@@ -27,6 +27,11 @@ const ROTAS_PUBLICAS: ((p: string) => boolean)[] = [
   // resultado é o mesmo de antes: /login.
   (p) => p === "/",
   (p) => p.startsWith("/login"),
+  // a porta do aplicativo (29/11/2026): as três entradas, antes de haver sessão
+  (p) => p === "/app",
+  // o pedido de exclusão da conta, exigido pelo Google Play: sem sessão, a
+  // página explica e leva ao login; com sessão, grava o pedido
+  (p) => p === "/excluir-conta",
   // o apelido da porta da equipe — só encaminha para /login?entrar=equipe
   (p) => p === "/equipe",
   // roteiro do fornecedor: /eventos/{id}/roteiro/publico/{hash}
@@ -246,6 +251,8 @@ export async function updateSession(request: NextRequest) {
     pathname.startsWith("/api/presentes/") ||
     pathname.startsWith("/api/documento/") ||
     pathname.startsWith("/api/trilha") ||
+    // a família também pede a exclusão da própria conta (Google Play)
+    pathname === "/excluir-conta" ||
     pathname === "/api/google/conectar" ||
     pathname === "/api/google/retorno";
 

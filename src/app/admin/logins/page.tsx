@@ -7,6 +7,8 @@ import Link from "next/link";
 import { buscarLoginPorIdDb, buscarLoginsDb, type LoginDoPainel } from "@/lib/supabase/admin-logins";
 import { getTentativasBarradas, type TentativaBarrada } from "@/lib/supabase/admin-tentativas";
 import { AcoesDoLogin } from "./AcoesDoLogin";
+import { PedidosDeExclusao } from "./PedidosDeExclusao";
+import { getPedidosDeExclusao } from "@/lib/supabase/exclusao-da-conta";
 
 export const dynamic = "force-dynamic";
 
@@ -144,9 +146,10 @@ export default async function LoginsPage({ searchParams }: { searchParams?: { bu
   const busca = (searchParams?.busca ?? "").trim();
   // ?id= vem do aviso de conflito: abre aquele login sem pôr o e-mail na URL
   const porId = (searchParams?.id ?? "").trim();
-  const [logins, barradas] = await Promise.all([
+  const [logins, barradas, exclusao] = await Promise.all([
     porId ? buscarLoginPorIdDb(porId) : busca.length >= 3 ? buscarLoginsDb(busca) : Promise.resolve([] as LoginDoPainel[]),
     getTentativasBarradas(new Date(Date.now() - 7 * 86_400_000).toISOString()),
+    getPedidosDeExclusao(),
   ]);
   const donos = (process.env.SUPER_ADMIN_EMAILS ?? "")
     .split(",")
@@ -177,6 +180,11 @@ export default async function LoginsPage({ searchParams }: { searchParams?: { bu
         {busca.length >= 3 && logins.length === 0 && (
           <p className="text-sm text-stone-500">Nenhum login com &ldquo;{busca}&rdquo;.</p>
         )}
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-[15px] font-semibold text-stone-900">Pedidos de exclusão de conta</h2>
+        <PedidosDeExclusao pedidos={exclusao.pedidos} tabela={exclusao.tabela} agora={Date.now()} />
       </section>
 
       <section className="flex flex-col gap-2">
