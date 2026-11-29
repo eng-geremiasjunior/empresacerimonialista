@@ -286,6 +286,14 @@ export default async function ConfiguracoesPage({
           </Link>
         </section>
       )}
+
+      {/* exigido pelo Google Play (29/11/2026): pedir a exclusão de dentro
+          do app; texto miúdo, no fim, sem caixa */}
+      <p className="px-1 pb-4 text-xs">
+        <Link href="/excluir-conta" className="text-gray-400 hover:text-gray-600">
+          Excluir a conta
+        </Link>
+      </p>
     </div>
   );
 }

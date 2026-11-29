@@ -29,6 +29,8 @@ const ROTAS_PUBLICAS: ((p: string) => boolean)[] = [
   (p) => p.startsWith("/login"),
   // a porta do aplicativo (29/11/2026): as três entradas, antes de haver sessão
   (p) => p === "/app",
+  // a conta no app: sem sessão, a própria página devolve às três entradas
+  (p) => p === "/app/conta",
   // o pedido de exclusão da conta, exigido pelo Google Play: sem sessão, a
   // página explica e leva ao login; com sessão, grava o pedido
   (p) => p === "/excluir-conta",

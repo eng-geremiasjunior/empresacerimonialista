@@ -14,13 +14,18 @@ export function DisponivelNoPlano({ recurso }: { recurso: Recurso }) {
         {plano === "essencial" ? "Disponível nos planos pagos" : `Disponível no plano ${NOME_DO_PLANO[plano]}`}
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-stone-600">
-        {plano === "essencial"
-          ? "O plano gratuito é para conhecer o sistema. Assine um plano para usar este recurso."
-          : `Este recurso faz parte do plano ${NOME_DO_PLANO[plano]}${plano === "profissional" ? " e do Master" : ""}.`}
+        {plano === "essencial" ? (
+          <>
+            O plano gratuito é para conhecer o sistema.
+            <span className="fora-do-app"> Assine um plano para usar este recurso.</span>
+          </>
+        ) : (
+          `Este recurso faz parte do plano ${NOME_DO_PLANO[plano]}${plano === "profissional" ? " e do Master" : ""}.`
+        )}
       </p>
       <Link
         href="/assinatura"
-        className="mt-5 inline-block rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
+        className="fora-do-app mt-5 inline-block rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
       >
         Ver os planos
       </Link>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { inter, instrumentSans, plexMono } from "@/lib/fontes-raiz";
 import "./globals.css";
+import { SCRIPT_DO_APLICATIVO } from "@/lib/no-aplicativo";
 import { ImpressaoDoNavegador } from "@/components/ImpressaoDoNavegador";
 
 // Faces reais do Celebra Pro Design System. Antes disto o app declarava as
@@ -50,6 +51,11 @@ export default function RootLayout({
   return (
     // o ScriptRevelar dos sites põe a classe sm-js aqui antes da hidratação
     <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        {/* dentro do aplicativo, data-app no <html> antes da primeira pintura:
+            esconde o que vende (.fora-do-app, lib/no-aplicativo) */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_DO_APLICATIVO }} />
+      </head>
       <body
         className={`${inter.variable} ${instrumentSans.variable} ${plexMono.variable} min-h-screen bg-stone-50 font-sans text-stone-900 antialiased`}
       >

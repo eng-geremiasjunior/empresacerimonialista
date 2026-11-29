@@ -4,6 +4,7 @@ import { EventWizard } from "@/components/wizard/EventWizard";
 import type { ClientOption } from "@/components/wizard/StepCliente";
 import { BannerNoLimite } from "@/components/planos/BannerNoLimite";
 import { dadosDoBanner } from "@/lib/planos-banner";
+import { noAplicativo } from "@/lib/no-aplicativo-servidor";
 import { getMeuCargo } from "@/lib/supabase/equipe";
 import { situacaoDoPlano } from "@/app/(app)/planos-actions";
 
@@ -27,6 +28,15 @@ export default async function NovoEventoPage({
         planoAtual === "gratuito"
           ? "O plano Gratuito é para 1 evento."
           : `Seu plano chegou a ${s?.eventos ?? ""} eventos.`;
+      // dentro do aplicativo nada é vendido (lib/no-aplicativo): só o limite
+      if (noAplicativo()) {
+        return (
+          <div className="mx-auto max-w-xl px-6 py-16">
+            <h1 className="text-xl font-semibold text-stone-900">{mensagem}</h1>
+            <p className="mt-2 text-sm leading-relaxed text-stone-600">Para criar outro evento, a conta precisa de um plano maior.</p>
+          </div>
+        );
+      }
       return (
         <BannerNoLimite dados={dados} planoAtual={planoAtual} mensagem={mensagem} ehDona={cargo === "proprietaria"} />
       );

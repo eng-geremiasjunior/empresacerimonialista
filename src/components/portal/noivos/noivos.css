@@ -482,6 +482,17 @@
 .pn-folha-sair:hover {
   background: var(--pn-creme);
 }
+/* o pedido de exclusão (Google Play): miúdo, abaixo do Sair */
+.pn-folha-excluir {
+  display: block;
+  padding: 4px 10px 8px 40px;
+  font-size: 12px;
+  color: var(--pn-texto-2);
+  text-decoration: none;
+}
+.pn-folha-excluir:hover {
+  color: var(--pn-verde);
+}
 
 /* a capa */
 .pn-capa {

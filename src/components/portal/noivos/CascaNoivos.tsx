@@ -332,6 +332,10 @@ function Casca({
                         </span>
                         Sair
                       </button>
+                      {/* exigido pelo Google Play (29/11/2026) */}
+                      <a href="/excluir-conta" className="pn-folha-excluir">
+                        Excluir a conta
+                      </a>
                     </div>
                   )}
                 </div>

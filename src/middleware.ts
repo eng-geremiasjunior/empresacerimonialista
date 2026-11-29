@@ -23,6 +23,7 @@ function barrar(): NextResponse {
   return new NextResponse("Acesso indisponível.", { status: 403, headers: { "content-type": "text/plain; charset=utf-8" } });
 }
 import { registrarTentativaBarrada } from "@/lib/tentativas-barradas";
+import { ehDoAplicativo, ehPaginaDeVenda } from "@/lib/no-aplicativo";
 
 // O que o portal da debutante usa: as telas do portal, a entrada por
 // link (/auth/confirm), as rotas de API que as telas chamam e as páginas
@@ -122,6 +123,22 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
 
   const doPortal = enderecoDoPortal(request);
   if (doPortal) return doPortal;
+
+  // Dentro do aplicativo nada é vendido (lib/no-aplicativo): as páginas de
+  // venda viram a página da conta, e a raiz do site (a página de venda
+  // para quem não entrou) vira a porta das três entradas. O "/?code=" do
+  // link de confirmação segue para a raiz, que o encaminha.
+  if (ehDoAplicativo(request.headers.get("user-agent"))) {
+    const p = request.nextUrl.pathname;
+    const destino =
+      ehPaginaDeVenda(p) ? "/app/conta" : p === "/" && !request.nextUrl.searchParams.has("code") ? "/app" : null;
+    if (destino) {
+      const url = request.nextUrl.clone();
+      url.pathname = destino;
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+  }
 
   return await updateSession(request);
 }

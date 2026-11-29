@@ -239,7 +239,7 @@ function Logo({ selo = null }: { selo?: SeloDoPlano | null }) {
         <span className="o">organizei</span>
       </Link>
       {selo && (
-        <Link href="/assinatura" className="mo-selo" title={selo === "Trial" ? "Em teste" : selo === "Free" ? "Plano Gratuito" : "Plano pago"}>
+        <Link href="/assinatura" className="mo-selo fora-do-app" title={selo === "Trial" ? "Em teste" : selo === "Free" ? "Plano Gratuito" : "Plano pago"}>
           {selo}
         </Link>
       )}
@@ -293,7 +293,7 @@ function MenuDaConta({
           {noTopo && <span className="mo-menu-nome">{nome}</span>}
           {equipe && <Link href="/cerimonialistas" onClick={fechar}>Equipe</Link>}
           <Link href="/configuracoes" onClick={fechar}>Configurações</Link>
-          {dona && <Link href="/assinatura" onClick={fechar}>Assinatura</Link>}
+          {dona && <Link href="/assinatura" onClick={fechar} className="fora-do-app">Assinatura</Link>}
           <hr />
           <form action={signOut}>
             <button type="submit">Sair</button>
@@ -526,7 +526,7 @@ function Casca(props: Props) {
       {faixa && (
         <div className="mo-faixa-aviso">
           {faixa}
-          {cargo === "proprietaria" && <Link href="/assinatura">Ver assinatura</Link>}
+          {cargo === "proprietaria" && <Link href="/assinatura" className="fora-do-app">Ver assinatura</Link>}
         </div>
       )}
 

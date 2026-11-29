@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { PlanosBanner } from "./PlanosBanner";
 import { bannerAoEntrar } from "@/app/(app)/planos-actions";
 import type { DadosDoBanner } from "@/lib/planos-banner";
+import { ehDoAplicativo } from "@/lib/no-aplicativo";
 
 export const MARCA_DO_LOGIN = "eorg-planos-ao-entrar";
 
@@ -18,6 +19,8 @@ export function BannerAoEntrar() {
   const [aberto, setAberto] = useState<{ dados: DadosDoBanner; planoAtual: string } | null>(null);
 
   useEffect(() => {
+    // dentro do aplicativo nada é vendido (lib/no-aplicativo)
+    if (ehDoAplicativo(navigator.userAgent)) return;
     let marcado = false;
     try {
       marcado = sessionStorage.getItem(MARCA_DO_LOGIN) === "1";

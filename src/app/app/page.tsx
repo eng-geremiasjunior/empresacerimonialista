@@ -9,8 +9,8 @@ import { Marca } from "@/components/marca/Marca";
 // das portas aprovados pelo dono: nada estreito para "noiva" (o noivo
 // também entra) e a festa de 15 anos é da família (a debutante é menor).
 //
-// Quem já tem sessão nem vê a escolha: a raiz decide o painel da equipe,
-// e o middleware já manda quem é do portal para /portal.
+// Quem já tem sessão nem vê a escolha: a equipe vai ao painel, e o
+// middleware já manda quem é do portal para /portal.
 export const metadata: Metadata = {
   title: "eorganizei",
   robots: { index: false, follow: false },
@@ -28,7 +28,8 @@ export default async function PortaDoAplicativo() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (user) redirect(user.app_metadata?.portal === true ? "/portal" : "/");
+  // direto ao painel, e não à raiz: dentro do app a raiz volta para cá
+  if (user) redirect(user.app_metadata?.portal === true ? "/portal" : "/eventos/dashboard");
 
   return (
     <main className="flex min-h-[100dvh] flex-col bg-marfim px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(3rem,env(safe-area-inset-top))]">

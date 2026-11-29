@@ -18,6 +18,7 @@ export function SairDoPortal({
   variante?: "menu" | "texto";
 }) {
   return (
+    <>
     <form action={sairDoPortal}>
       <button
         type="submit"
@@ -31,5 +32,13 @@ export function SairDoPortal({
         Sair
       </button>
     </form>
+    {/* exigido pelo Google Play: pedir a exclusão sem sair do app (29/11/2026);
+        só no menu, um degrau abaixo do Sair */}
+    {variante === "menu" && (
+      <a href="/excluir-conta" className="portal-excluir-conta">
+        Excluir a conta
+      </a>
+    )}
+    </>
   );
 }

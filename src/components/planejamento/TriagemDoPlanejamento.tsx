@@ -236,7 +236,7 @@ export function TriagemDoPlanejamento({
             </button>
           ) : (
             <span className="tg-aviso">
-              A leitura do resumo é dos planos pagos. <Link href="/assinatura">Ver os planos</Link>
+              A leitura do resumo é dos planos pagos.<span className="fora-do-app"> <Link href="/assinatura">Ver os planos</Link></span>
             </span>
           )}
           {lidas !== null && lidas.length === 0 && (

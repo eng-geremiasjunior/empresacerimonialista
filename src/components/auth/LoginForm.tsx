@@ -441,7 +441,8 @@ export function LoginForm({
         </p>
       ) : (
         <>
-          <div className="my-5 flex items-center gap-3">
+          {/* no aplicativo não se cria conta: o cadastro escolhe plano e cartão */}
+          <div className="fora-do-app my-5 flex items-center gap-3">
             <span className="h-px flex-1 bg-gray-200" />
             <span className="text-xs font-medium uppercase text-gray-400">ou</span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -452,7 +453,7 @@ export function LoginForm({
           {isLogin ? (
             <a
               href="/criar-conta"
-              className="block w-full rounded-lg border border-indigo-200 bg-white px-4 py-2.5 text-center text-sm font-semibold text-indigo-600 transition-colors hover:bg-indigo-50"
+              className="fora-do-app block w-full rounded-lg border border-indigo-200 bg-white px-4 py-2.5 text-center text-sm font-semibold text-indigo-600 transition-colors hover:bg-indigo-50"
             >
               Criar conta
             </a>

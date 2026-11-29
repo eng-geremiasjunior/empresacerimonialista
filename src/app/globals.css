@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dentro do aplicativo nada é vendido (lib/no-aplicativo): o script da
+   raiz marca o <html> com data-app, e o que leva a preço ou cadastro some. */
+html[data-app] .fora-do-app {
+  display: none !important;
+}
+
 /* ============================================================
    Celebra Pro Design System — tokens (fonte: handoff do wireframe)
    As fontes (--font-title/--font-ui/--font-mono) são injetadas pelo

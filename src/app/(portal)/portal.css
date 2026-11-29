@@ -357,6 +357,18 @@
   color: var(--cor-texto-rotulo);
 }
 
+/* O pedido de exclusão (Google Play): texto miúdo, abaixo do Sair. */
+.portal-excluir-conta {
+  display: block;
+  padding: 6px var(--esp-3, 12px);
+  font-size: 12px;
+  color: var(--cor-texto-rotulo);
+  text-decoration: none;
+}
+.portal-excluir-conta:hover {
+  color: var(--cor-texto);
+}
+
 /* A mesma saída, em texto, na tela que não tem menu (a escolha de
    evento). 44px de alvo mesmo sem fundo: o dedo dela decide. */
 .portal-sair-texto {

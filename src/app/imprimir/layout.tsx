@@ -113,11 +113,15 @@ export default async function MolduraDasFolhas({ children }: { children: ReactNo
       <div className="imp-moldura-topo" style={{ display: "block", maxWidth: 560, margin: "60px auto", padding: "0 24px" }}>
         <p style={{ fontSize: 18, fontWeight: 700, color: "#1c1917" }}>Impressão disponível nos planos pagos</p>
         <p style={{ marginTop: 8, fontSize: 14, lineHeight: 1.6, color: "#57534e" }}>
-          O plano gratuito não inclui a impressão das folhas do evento. Assine um dos planos para imprimir o roteiro,
-          a prancheta, o cortejo, as mesas e as demais folhas.
+          O plano gratuito não inclui a impressão das folhas do evento.
+          <span className="fora-do-app">
+            {" "}
+            Assine um dos planos para imprimir o roteiro, a prancheta, o cortejo, as mesas e as demais folhas.
+          </span>
         </p>
         <Link
           href="/assinatura"
+          className="fora-do-app"
           style={{ display: "inline-block", marginTop: 16, padding: "10px 16px", borderRadius: 8, background: "#1c1917", color: "#fff", fontSize: 14, fontWeight: 600, textDecoration: "none" }}
         >
           Ver os planos
