@@ -1,0 +1,29 @@
+{
+  "appId": "br.com.eorganizei.app",
+  "appName": "eOrganizei",
+  "webDir": "www",
+  "server": {
+    "url": "https://eorganizei.com.br/app",
+    "hostname": "eorganizei.com.br",
+    "androidScheme": "https",
+    "allowNavigation": ["eorganizei.com.br", "*.eorganizei.com.br"],
+    "errorPath": "sem-internet.html"
+  },
+  "android": {
+    "appendUserAgent": "eorganizeiApp/1.0",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#6E3F5F",
+      "showSpinner": false
+    },
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    }
+  }
+}

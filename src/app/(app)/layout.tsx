@@ -9,6 +9,7 @@ import { passoAtual, terminou } from "@/lib/guia-vivo";
 import { Moldura, type Congelamento, type SeloDoPlano } from "@/components/moldura/Moldura";
 import { situacaoDoPlano } from "@/app/(app)/planos-actions";
 import { hojeBR } from "@/lib/tempo";
+import { NotificacoesNoCelular } from "@/components/aplicativo/NotificacoesNoCelular";
 import { EVENT_TYPE_LABELS, type EventType } from "@/lib/types";
 import type { AbaDeEvento } from "@/lib/abas-de-evento";
 import { TaskNotifications } from "@/components/TaskNotifications";
@@ -174,6 +175,8 @@ export default async function AppLayout({
       {/* Fora do AppShell: o recorte cobre a tela inteira, barra lateral
           inclusive, e o passo 1 aponta justamente para um botao de fora
           do conteudo. */}
+      {/* dentro do aplicativo, o celular passa a receber os avisos do sino (223) */}
+      <NotificacoesNoCelular modo="registrar" />
       <GuiaVivo guia={passoAtual(estadoDoGuia)} terminou={terminou(estadoDoGuia)} />
       {/* a tela de planos, a cada login de quem não paga (23/09/2026) */}
       {cargo === "proprietaria" && <BannerAoEntrar />}

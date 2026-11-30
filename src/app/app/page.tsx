@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Marca } from "@/components/marca/Marca";
+import { NotificacoesNoCelular } from "@/components/aplicativo/NotificacoesNoCelular";
 
 // A porta do aplicativo (29/11/2026). Um app só para as três casas: o app
 // Android abre nesta página, e cada pessoa escolhe por onde entra. Nomes
@@ -33,6 +34,8 @@ export default async function PortaDoAplicativo() {
 
   return (
     <main className="flex min-h-[100dvh] flex-col bg-marfim px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(3rem,env(safe-area-inset-top))]">
+      {/* quem saiu da conta: o celular para de receber os avisos dela */}
+      <NotificacoesNoCelular modo="soltar" />
       <div className="mx-auto flex w-full max-w-sm flex-1 flex-col">
         <div className="flex justify-center pt-6">
           <Marca tamanho={24} />

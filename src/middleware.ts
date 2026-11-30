@@ -17,7 +17,7 @@ import {
 // Chamados por serviços de fora do país, com segredo próprio: as rotinas
 // (Vercel) e a fila do Google (o banco, pelo pg_net). Os avisos da
 // Pagar.me e do WhatsApp (/api/webhooks) nem passam pelo middleware.
-const SEM_FRONTEIRA = ["/api/cron/", "/api/google/fila"];
+const SEM_FRONTEIRA = ["/api/cron/", "/api/google/fila", "/api/push/enviar"];
 
 function barrar(): NextResponse {
   return new NextResponse("Acesso indisponível.", { status: 403, headers: { "content-type": "text/plain; charset=utf-8" } });

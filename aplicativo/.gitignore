@@ -1,0 +1,9 @@
+node_modules/
+# a chave do Firebase vai dentro do app de qualquer jeito, mas não precisa
+# morar num repositório que já foi público
+android/app/google-services.json
+# a chave que assina o app na loja: NUNCA no repositório
+*.jks
+*.keystore
+assinatura.properties
+saida/

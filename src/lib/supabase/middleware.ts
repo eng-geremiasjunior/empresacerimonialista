@@ -75,6 +75,9 @@ const ROTAS_PUBLICAS: ((p: string) => boolean)[] = [
   // o banco avisa que a fila do Google Agenda tem coisa (pg_net, 168);
   // a rota se protege com o segredo que só o banco conhece
   (p) => p === "/api/google/fila",
+  // o banco avisa que um aviso do sino tem celular para receber (pg_net,
+  // 223); a rota se protege com o segredo que só o banco conhece
+  (p) => p === "/api/push/enviar",
   // "não quero mais receber": o link do rodapé dos e-mails é clicado de
   // dentro da caixa de entrada, sem sessão nenhuma. A rota se protege com
   // a assinatura (HMAC) do id que vem na URL.

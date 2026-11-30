@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BrandShowcase, Logo } from "@/components/auth/BrandShowcase";
 import { LoginForm } from "@/components/auth/LoginForm";
+import { NotificacoesNoCelular } from "@/components/aplicativo/NotificacoesNoCelular";
 import { Medicao } from "@/components/marketing/Medicao";
 import {
   comTetoDoPlano,
@@ -110,6 +111,7 @@ export default async function LoginPage({
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
+      <NotificacoesNoCelular modo="soltar" />
       <main className="grid flex-1 lg:grid-cols-[1.1fr_1fr]">
         {/* Coluna esquerda — apresentação (desktop) */}
         <section className="hidden lg:block">
