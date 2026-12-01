@@ -86,7 +86,13 @@ export type ResultadoPush = { enviados: number; removidos: number; falhas: numbe
  */
 export async function enviarAvisoAoCelular(notificacaoId: string): Promise<ResultadoPush> {
   const conta = contaDeServico();
-  if (!conta) return { enviados: 0, removidos: 0, falhas: 0, pulou: "FIREBASE_SERVICE_ACCOUNT ausente" };
+  if (!conta) {
+    // diz qual dos dois: a variável não existe neste deploy, ou existe e não é o JSON da chave
+    const pulou = process.env.FIREBASE_SERVICE_ACCOUNT?.trim()
+      ? "FIREBASE_SERVICE_ACCOUNT inválida (não é o JSON da conta de serviço)"
+      : "FIREBASE_SERVICE_ACCOUNT ausente";
+    return { enviados: 0, removidos: 0, falhas: 0, pulou };
+  }
 
   const db = servicoPush();
   const { data: aviso } = await db
