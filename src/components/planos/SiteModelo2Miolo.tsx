@@ -4,8 +4,10 @@
 /* eslint-disable @next/next/no-img-element */
 export function SiteModelo2Miolo(v: any) {
   const {
+    menu,
     hrefConta,
     heroNotif,
+    apresentacao,
     tourHoverOn,
     tourHoverOff,
     go1,
@@ -75,9 +77,7 @@ export function SiteModelo2Miolo(v: any) {
     eventosProfissional,
     precoMaster,
     eventosMaster,
-    sistemaPorDentro,
-    menu,
-    apresentacao
+    sistemaPorDentro
   } = v;
   return (
 <div style={{ "fontVariantNumeric": "lining-nums", "background": "#FAF8F5", "color": "#221E1B", "fontFamily": "var(--eo-sans)", "fontWeight": "300" }}>
@@ -327,32 +327,40 @@ export function SiteModelo2Miolo(v: any) {
 </div>
 </div>
 </section>
+<section id="a-lista" style={{ "background": "#F3E9E6" }}>
+<div className="s2-g" style={{ "maxWidth": "900px", "margin": "0 auto", "padding": "96px 32px", "display": "flex", "flexDirection": "column", "gap": "18px", "textAlign": "center", "alignItems": "center" }}>
+<p style={{ "fontSize": "12px", "letterSpacing": ".22em", "textTransform": "uppercase", "color": "#6E2E34", "fontWeight": "400" }}>Lista de presentes</p>
+<h2 style={{ "font": "400 clamp(34px,4vw,48px)/1.1 var(--eo-serif)" }}>A lista do casal também paga você.</h2>
+<p style={{ "fontSize": "16px", "lineHeight": "1.6", "color": "#6B6259", "maxWidth": "600px" }}>Os convidados presenteiam por Pix ou cartão em até 6 vezes. Metade do que o eOrganizei ganha na lista é sua, por Pix, todo mês.</p>
+<p style={{ "fontSize": "13px", "color": "#928A81" }}>Taxa de 3,89% por presente · em todos os planos</p>
+</div>
+</section>
 <section className="s2-g" id="a-planos" style={{ "maxWidth": "1200px", "margin": "0 auto", "padding": "110px 32px", "display": "flex", "flexDirection": "column", "gap": "44px" }}>
 <div style={{ "display": "flex", "flexDirection": "column", "gap": "14px", "textAlign": "center", "alignItems": "center" }}>
 <p style={{ "fontSize": "12px", "letterSpacing": ".22em", "textTransform": "uppercase", "color": "#6E2E34", "fontWeight": "400" }}>Planos</p>
-<h2 style={{ "font": "400 clamp(36px,4vw,52px)/1.08 var(--eo-serif)" }}>Todos os recursos em todos os planos.</h2>
-<p style={{ "fontSize": "15px", "color": "#928A81" }}>Muda só o número de eventos. Cancele quando quiser.</p>
+<h2 style={{ "font": "400 clamp(36px,4vw,52px)/1.08 var(--eo-serif)" }}>O dia do evento em todos os planos.</h2>
+<p style={{ "fontSize": "15px", "color": "#928A81" }}>Roteiro, link do fornecedor e lista de presentes desde o Gratuito. Cancele quando quiser.</p>
 </div>
 <div className="s2-planos" style={{ "display": "grid", "gridTemplateColumns": "repeat(4,minmax(0,1fr))", "gap": "12px", "overflowX": "auto" }}>
 <div style={{ "background": "#fff", "border": "1px solid rgba(34,30,27,.08)", "padding": "30px 22px", "display": "flex", "flexDirection": "column", "gap": "14px", "minWidth": "200px" }}>
 <p style={{ "font": "500 24px/1 var(--eo-serif)" }}>Gratuito</p>
 <div style={{ "display": "flex", "flexDirection": "column", "gap": "6px" }}><p style={{ "font": "400 clamp(26px,2.4vw,34px)/1.1 var(--eo-serif)", "display": "flex", "flexWrap": "wrap", "alignItems": "baseline", "columnGap": "4px" }}>R$ 0</p></div>
-<p style={{ "fontSize": "15px", "color": "#6B6259", "flex": "1" }}>1 evento</p>
+<p style={{ "fontSize": "15px", "color": "#6B6259" }}>1 evento</p><p style={{ "fontSize": "13px", "lineHeight": "1.55", "color": "#928A81", "flex": "1" }}>Roteiro, planejamento, link do fornecedor, site, convite e lista de presentes</p>
 <a href={hrefConta} style={{ "textAlign": "center", "padding": "13px", "border": "1px solid #221E1B", "fontSize": "14px" }}>Começar com 1 evento</a></div>
 <div style={{ "background": "#fff", "border": "1px solid rgba(34,30,27,.08)", "padding": "30px 22px", "display": "flex", "flexDirection": "column", "gap": "14px", "minWidth": "200px" }}>
 <p style={{ "font": "500 24px/1 var(--eo-serif)" }}>Essencial</p>
 <div style={{ "display": "flex", "flexDirection": "column", "gap": "6px" }}><p style={{ "font": "400 clamp(26px,2.4vw,34px)/1.1 var(--eo-serif)", "display": "flex", "flexWrap": "wrap", "alignItems": "baseline", "columnGap": "4px" }}>{precoEssencial}<span style={{ "font": "300 14px var(--eo-sans)", "color": "#928A81" }}> /mês</span></p>{notaPromo && (<><p style={{ "fontSize": "12px", "color": "#6E2E34" }}>{notaPromo}</p></>)}</div>
-<p style={{ "fontSize": "15px", "color": "#6B6259", "flex": "1" }}>{eventosEssencial}</p>
+<p style={{ "fontSize": "15px", "color": "#6B6259" }}>{eventosEssencial}</p><p style={{ "fontSize": "13px", "lineHeight": "1.55", "color": "#928A81", "flex": "1" }}>Tudo do Gratuito, mais confirmação de presença, propostas, financeiro da empresa, impressão, estoque e Google Agenda</p>
 <a href={`${hrefPlano}essencial`} style={{ "textAlign": "center", "padding": "13px", "border": "1px solid #221E1B", "fontSize": "14px" }}>Escolher</a></div>
 <div style={{ "background": "#6E2E34", "color": "#FAF8F5", "padding": "30px 22px", "display": "flex", "flexDirection": "column", "gap": "14px", "minWidth": "200px" }}>
 <div style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "baseline", "gap": "8px", "flexWrap": "wrap" }}><p style={{ "font": "500 24px/1 var(--eo-serif)" }}>Profissional</p><span style={{ "whiteSpace": "nowrap", "fontSize": "10px", "letterSpacing": ".14em", "textTransform": "uppercase", "color": "#E6CFC9" }}>mais escolhido</span></div>
 <p style={{ "font": "400 clamp(26px,2.4vw,34px)/1.1 var(--eo-serif)", "display": "flex", "flexWrap": "wrap", "alignItems": "baseline", "columnGap": "4px" }}>{precoProfissional}<span style={{ "font": "300 14px var(--eo-sans)", "color": "#E6CFC9" }}> /mês</span></p>
-<p style={{ "fontSize": "15px", "color": "#EBDCD8", "flex": "1" }}>{eventosProfissional}</p>
+<p style={{ "fontSize": "15px", "color": "#EBDCD8" }}>{eventosProfissional}</p><p style={{ "fontSize": "13px", "lineHeight": "1.55", "color": "#E6CFC9", "flex": "1" }}>Tudo do Essencial, mais o relatório comercial</p>
 <a href={`${hrefPlano}profissional`} style={{ "textAlign": "center", "padding": "13px", "background": "#FAF8F5", "color": "#6E2E34", "fontSize": "14px", "fontWeight": "400" }}>Escolher</a></div>
 <div style={{ "background": "#fff", "border": "1px solid rgba(34,30,27,.08)", "padding": "30px 22px", "display": "flex", "flexDirection": "column", "gap": "14px", "minWidth": "200px" }}>
 <p style={{ "font": "500 24px/1 var(--eo-serif)" }}>Master</p>
 <div style={{ "display": "flex", "flexDirection": "column", "gap": "6px" }}><p style={{ "font": "400 clamp(26px,2.4vw,34px)/1.1 var(--eo-serif)", "display": "flex", "flexWrap": "wrap", "alignItems": "baseline", "columnGap": "4px" }}>{precoMaster}<span style={{ "font": "300 14px var(--eo-sans)", "color": "#928A81" }}> /mês</span></p></div>
-<p style={{ "fontSize": "15px", "color": "#6B6259", "flex": "1" }}>{eventosMaster}</p>
+<p style={{ "fontSize": "15px", "color": "#6B6259" }}>{eventosMaster}</p><p style={{ "fontSize": "13px", "lineHeight": "1.55", "color": "#928A81", "flex": "1" }}>Tudo do Profissional, mais o assistente do evento com IA e a sua marca no lugar da nossa</p>
 <a href={`${hrefPlano}master`} style={{ "textAlign": "center", "padding": "13px", "border": "1px solid #221E1B", "fontSize": "14px" }}>Escolher</a></div>
 </div>
 </section>
