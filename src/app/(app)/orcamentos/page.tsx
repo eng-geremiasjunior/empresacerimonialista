@@ -142,9 +142,10 @@ export default async function OrcamentosPage({
     { chave: "aprovado", rotulo: "Aprovados", valor: String(aprovados), sufixo: null },
     {
       chave: null,
-      rotulo: "Taxa de conversão",
-      valor: conversao === null ? "—" : String(conversao),
-      sufixo: conversao === null ? null : "%",
+      // na voz do ofício, não em porcentagem (análise de 06/12/2026)
+      rotulo: "Viram contrato",
+      valor: conversao === null ? "—" : String(Math.round(conversao / 10)),
+      sufixo: conversao === null ? null : " de cada 10",
     },
   ];
 

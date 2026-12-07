@@ -84,17 +84,9 @@ export function BlocoCuradoria({
           type="button"
           disabled={pendente}
           onClick={() => rodar(acoes.onAbrir)}
-          style={{
-            border: "none",
-            background: "none",
-            padding: 0,
-            textAlign: "left",
-            fontFamily: F_TITLE,
-            fontWeight: 500,
-            fontSize: 13,
-            color: C.fantasma,
-            cursor: "pointer",
-          }}
+          // botão de verdade: em cinza e sem borda ele parecia desativado
+          // (análise de 06/12/2026)
+          style={botao()}
         >
           + montar opções para a cliente
         </button>

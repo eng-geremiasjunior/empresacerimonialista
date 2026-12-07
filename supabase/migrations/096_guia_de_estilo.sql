@@ -556,7 +556,7 @@ begin
   for p in
     select * from (values
       ('Manhã de Campo',
-       'Terracota queimada com verde de oliveira e muito creme. Serve a um casamento de fim de tarde no campo, com mesa longa e luz baixa.',
+       'Terracota queimada com verde de oliveira e muito creme. Serve a uma festa de fim de tarde no campo, com mesa longa e luz baixa.',
        1,
        array['Terracota de Vaso|principal|#A9603F',
              'Verde Oliveira|apoio|#8C9377',
@@ -564,7 +564,7 @@ begin
              'Areia Clara|neutro|#D8C9B2',
              'Dourado Antigo|acento|#B08A4F']),
       ('Sal e Névoa',
-       'Azul acinzentado com branco quebrado e madeira clara. Casamento de praia sem tema náutico, com luz de fim de manhã.',
+       'Azul acinzentado com branco quebrado e madeira clara. Festa de praia sem tema náutico, com luz de fim de manhã.',
        2,
        array['Azul de Névoa|principal|#7C8B99',
              'Branco Quebrado|neutro|#F1EDE6',

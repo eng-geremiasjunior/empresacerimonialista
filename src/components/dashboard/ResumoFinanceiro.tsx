@@ -68,7 +68,7 @@ export function ResumoFinanceiro({
       {empresa && (
         <div className="mt-4 border-t border-gray-200 pt-3">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-400">
-            Saúde financeira da empresa
+            O caixa da empresa
           </h3>
           <div className="mt-1 divide-y divide-gray-100">
             <Linha

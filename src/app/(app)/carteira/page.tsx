@@ -141,7 +141,7 @@ export default async function CarteiraPage() {
         <Cartao titulo="Sua parte nos presentes" classe="db-inteiro">
           {c.presentes.quantidade === 0 ? (
             <p className="ct-vazio">
-              Nenhum presente pago ainda. Metade da taxa de cada presente das listas dos seus casais é sua, por Pix todo mês.
+              Nenhum presente pago ainda. Do que sobra da taxa de cada presente das listas dos seus casais, metade é sua, por Pix todo mês.
             </p>
           ) : (
             <>

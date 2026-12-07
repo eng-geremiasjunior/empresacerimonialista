@@ -626,7 +626,7 @@ export default async function DashboardPage({ searchParams }: { searchParams?: {
         )}
 
         {dona && (
-          <Cartao titulo="Desempenho e caixa" classe="db-inteiro">
+          <Cartao titulo="Como está sua empresa este mês" classe="db-inteiro">
             <div style={{ display: "grid", gap: 16, padding: "8px 0" }}>
               <MonthPerformance items={performanceItems} />
               <ResumoFinanceiro data={financeiro} empresa={saldoEmpresa} />
